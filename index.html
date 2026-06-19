@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Веб-технологиялар боюнча электрондук окуу курал</title>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        /* Сайдбар (Сол жактагы меню) */
+        .sidebar {
+            width: 300px;
+            background-color: #2c3e50;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            padding: 20px 10px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #3498db;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #4f5d73;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            background-color: #34495e;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar li:hover {
+            background-color: #3498db;
+            padding-left: 20px;
+        }
+
+        /* Негизги мазмун жайгашкан аймак */
+        .main-content {
+            margin-left: 300px;
+            padding: 40px;
+            width: calc(100% - 300px);
+            min-height: 100vh;
+        }
+
+        /* Темалардын көрүнүүсү */
+        .topic-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .topic-content.active {
+            display: block;
+        }
+
+        /* Тексттердин жасалгасы */
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 28px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #2980b9;
+            margin: 25px 0 10px 0;
+            font-size: 18px;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        code {
+            background-color: #f1f2f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        pre {
+            background-color: #2f3542;
+            color: #f1f2f6;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+            line-height: 1.4;
+        }
+
+        blockquote {
+            background-color: #e1f5fe;
+            border-left: 5px solid #0288d1;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* Главный страницанын стили */
+        .welcome-box {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .welcome-box h1 {
+            border: none;
+            font-size: 32px;
+            color: #2c3e50;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #7f8c8d;
+            margin-top: -10px;
+            margin-bottom: 30px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #dcdde1;
+            margin: 30px 0;
+        }
+
+        .author-info {
+            background-color: #f1f2f6;
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 20px;
+            color: #2c3e50;
+            border: 1px solid #ced6e0;
+            margin-bottom: 30px;
+        }
+
+        .guide-text {
+            color: #95a5a6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2 onclick="showTopic('home')">Окуу курал</h2>
+        <ul>
+            <li onclick="showTopic('topic1')">№1. Веб-технологиялар жана браузер</li>
+            <li onclick="showTopic('topic2')">№2. HTTP протоколу жана клиент-сервер</li>
+            <li onclick="showTopic('topic3')">№3. HTML формалары жана интерактивдүүлүк</li>
+            <li onclick="showTopic('topic4')">№4. CSS стили жана дизайн</li>
+            <li onclick="showTopic('topic5')">№5. JavaScript негиздери</li>
+            <li onclick="showTopic('topic6')">№6. События жана форма текшерүү</li>
+            <li onclick="showTopic('topic7')">№7. PHP менен сервердик скрипттер</li>
+            <li onclick="showTopic('topic8')">№8. PHP жана MySQL менен иштөө</li>
+            <li onclick="showTopic('topic9')">№9. Cookie жана Session менен сактоо</li>
+            <li onclick="showTopic('topic10')">№10. AJAX жана Live Search</li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="home" class="topic-content active">
+            <div class="welcome-box">
+                <h1>Веб-программалоо жана веб-технологиялар боюнча практикалык иштердин электрондук топтому</h1>
+                <p class="subtitle">Студенттер жана өз алдынча үйрөнүүчүлөр үчүн колдонмо</p>
+                <hr/>
+                <div class="author-info">
+                    <p><strong>Автор:</strong> Токтосунов Улукбек</p>
+                </div>
+                <p class="guide-text">Окуу куралын колдонуу үчүн сол тараптагы менюдан керектүү практикалык иштерди тандаңыз.</p>
+            </div>
+        </div>
+
+        <div id="topic1" class="topic-content">
+            <h1>Веб-технологиялар жана браузер</h1>
+            <p><strong>Сабактын максаты:</strong> Студенттерди веб-технологиялардын негизги элементтери менен тааныштыруу. Веб-браузердин ролун жана иштөө механизмин практика жүзүндө көрсөтүү. HTML, CSS жана браузер аркылуу жөнөкөй веб-баракча түзүүнү үйрөтүү.</p>
+            
+            <h3>1-бөлүк: Веб-технологиялар түшүнүгү</h3>
+            <p><strong>Тапшырма 1.</strong> Веб-технологиялар деген эмне экенин жазып чыгыңыз. Статикалык жана динамикалык барактарга мишал келтириңиз.</p>
+            <blockquote>
+                <strong>Мисал жооп:</strong><br/>
+                • Статикалык барак &rarr; жөнөкөй HTML менен түзүлгөн, маалымат өзгөрбөйт.<br/>
+                • Динамикалык барак &rarr; PHP, Node.js, ASP.NET сыяктуу тилдер менен иштеп, колдонуучуга ылайык өзгөрүп турат.
+            </blockquote>
+
+            <h3>2-бөлүк: Браузердин ролу</h3>
+            <p><strong>Тапшырма 2.</strong> Колдонгон браузериңизди (Chrome, Firefox, Edge, Safari ж.б.) ачыңыз. Адрес тилкесине <code>view-source:https://example.com</code> деп жазып, HTML кодун көрүңүз. Ал жерден <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code> тегдерин белгилеп чыгыңыз.</p>
+
+            <h3>3-бөлүк: HTML менен жөнөкөй веб-баракча түзүү</h3>
+            <p><strong>Тапшырма 3.</strong><br/>1. <code>index.html</code> деген файл түзүңүз.<br/>2. Анын ичине төмөнкү кодду жазыңыз:</p>
+            <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ky"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Менин биринчи веб-баракчам&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Салам, дүйнө!&lt;/h1&gt;
+    &lt;p&gt;Бул менин биринчи веб-баракчам.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            <p>3. Файлды сактап, браузер аркылуу ачыңыз.<br/><strong>Күтүлгөн натыйжа:</strong> Экранда "Салам, дүйнө!" деген жазуу жана анын астында абзац чыгышы керек.</p>
+
+            <h3>4-бөлүк: CSS менен жөнөкөй стилизация</h3>
+            <p><strong>Тапшырма 4.</strong><br/>1. <code>style.css</code> деген файл түзүңүз.<br/>2. Төмөнкү кодду кошуңуз:</p>
+            <pre>body {
+    background-color: #f0f8ff;
+    font-family: Arial, sans-serif;
+}
+h1 {
+    color: darkblue;
+    text-align: center;
+}
+p {
+    color: green;
+}</pre>
+            <p>3. HTML файлыңыздын <code>&lt;head&gt;</code> бөлүгүнө төмөнкүсүн кошуңуз:<br/><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></p>
+        </div>
+
+        <div id="topic2" class="topic-content">
+            <h1>HTTP протоколу жана клиент-сервер иштөөсү</h1>
+            <p><strong>Сабактын максаты:</strong> HTTP протоколунун иштөө принциптерин практикада көрүү. Локалдык серверди орнотуп иштетүү. GET жана POST суроолорду браузер аркылуу жөнөтүп, жоопту кабыл алуу жолун үйрөнүү.</p>
+            
+            <h3>1-бөлүк: Локалдык сервер орнотуу (OpenServer)</h3>
+            <p><strong>Тапшырма 1. OpenServerди орнотуу</strong><br/>1. open-server.ru сайтынан OpenServer орнотуучу файлды жүктөп алыңыз.<br/>2. Орнотуу процессин бүтүрүп, OpenServerди иштетип көрүңүз.<br/>3. OpenServer иштеп жатканын төмөнкү белгилерден байкайсыз:<br/>• Таскбарда жашыл иконка чыгат.<br/>• Сервер "Apache" жана "MySQL" активдүү абалда турат.</p>
+
+            <p><strong>Тапшырма 2. Жумушчу каталог түзүү</strong><br/>1. OpenServer папкасындагы <code>domains</code> деген каталогду ачыңыз.<br/>2. Анын ичине жаңы папка ачып, мисалы <code>myproject</code> деп атаңыз.<br/>3. Ошол папканын ичине <code>index.php</code> файлын түзүп, төмөнкү кодду жазыңыз:</p>
+            <pre>&lt;?php
+echo "Сервер иштеп жатат!";
+?&gt;</pre>
+            <p>4. Браузерге кирип, дарек тилкесине төмөнкүсүн жазыңыз: <code>http://myproject/</code><br/>5. Экранда "Сервер иштеп жатат!" деген жазуу пайда болот.</p>
+
+            <h3>2-бөлүк: GET жана POST суроолору менен иштөө</h3>
+            <p>1. <code>form.html</code> файлын түзүп, төмөнкү кодду кошуңуз:</p>
+            <pre>&lt;form action="index.php" method="POST"&gt;
+    &lt;label&gt;Колдонуучу аты:&lt;/label&gt;
+    &lt;input type="text" name="username"&gt;
+    &lt;button type="submit"&gt;Жөнөтүү&lt;/button&gt;
+&lt;/form&gt;</pre>
+            <p>2. <code>index.php</code> файлын төмөнкүдөй өзгөртүңүз:</p>
+            <pre>&lt;?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    echo "Сиз POST аркылуу киргиздиңиз: " . $_POST['username'];
+} else {
+    echo "Форма аркылуу маалымат жөнөтүңүз.";
+}
+?&gt;</pre>
+            <p>3. Браузерде <code>form.html</code> файлын ачыңыз, формага атыңызды киргизип, Жөнөтүү баскычын басыңыз.<br/>4. Сервер POST аркылуу жиберилген маалыматты кабыл алып, экранга чыгарат.</p>
+
+            <h3>3-бөлүк: Сервердин жоопту кантип кабыл алууну көрүү</h3>
+            <p><strong>Браузердин Developer Tools колдонуу:</strong><br/>1. Браузерде F12 баскычын басып, <strong>Network</strong> бөлүмүн ачыңыз.<br/>2. Форманы толтуруп, Жөнөтүү баскычын басыңыз.<br/>3. Network бөлүмүнөн серверге кеткен суроону жана келген жоопту көрө аласыз.<br/>• <strong>Method:</strong> GET же POST жазылат.<br/>• <strong>Status Code:</strong> сервердин жообу чыгат (мисалы: 200 OK).<br/>• <strong>Response:</strong> сервер кайтарган текстти окуй аласыз.</p>
+
+            <h3>Практикалык суроолор</h3>
+            <p>1. GET жана POST суроолорунун айырмасы эмнеде?<br/>2. HTTP статус коддору (200, 404, 500) эмнени билдирет?</p>
+        </div>
+
+        <div id="topic3" class="topic-content">
+            <h1>HTML формалары жана интерактивдүүлүк</h1>
+            <p><strong>Сабактын максаты:</strong> Студенттерге веб-баракта форма түзүүнүн негиздерин үйрөтүү. <code>&lt;input&gt;</code> жана <code>&lt;textarea&gt;</code> элементтерин колдонуп, колдонуучунун маалыматын кабыл алуу. Форманын серверге маалымат жөнөтүүсүн практика жүзүндө көрсөтүү.</p>
+            
+            <h3>1-бөлүк: Колдонуучу аты жана электрондук почта формасын түзүү</h3>
+            <p>1. <code>form.html</code> деген файл түзүңүз.<br/>2. HTML структурасын кошуңуз:</p>
+            <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ky"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Контакт формасы&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Биз менен байланыш&lt;/h1&gt;
+    &lt;form action="process.php" method="post"&gt;
+        &lt;label&gt;Атыңыз: &lt;/label&gt;&lt;br&gt;
+        &lt;input type="text" name="username" placeholder="Атыңызды киргизиңиз"&gt;&lt;br&gt;&lt;br&gt;
+        &lt;label&gt;Электрондук почта: &lt;/label&gt;&lt;br&gt;
+        &lt;input type="email" name="email" placeholder="example@mail.com"&gt;&lt;br&gt;&lt;br&gt;
+        &lt;button type="submit"&gt;Жөнөтүү&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            <p><strong>Тапшырма:</strong> <code>username</code> жана <code>email</code> талааларын толтуруп, форма аркылуу маалымат жөнөтүңүз.</p>
+
+            <h3>2-бөлүк: &lt;input&gt; жана &lt;textarea&gt; элементтерин колдонуу</h3>
+            <p><strong>Толук форма мисалы:</strong></p>
+            <pre>&lt;form action="process.php" method="post"&gt;
+    &lt;label&gt;Атыңыз: &lt;/label&gt;&lt;br&gt;
+    &lt;input type="text" name="username" placeholder="Атыңыз" required&gt;&lt;br&gt;&lt;br&gt;
+    &lt;label&gt;Электрондук почта: &lt;/label&gt;&lt;br&gt;
+    &lt;input type="email" name="email" placeholder="example@mail.com" required&gt;&lt;br&gt;&lt;br&gt;
+    &lt;label&gt;Билдирүү: &lt;/label&gt;&lt;br&gt;
+    &lt;textarea name="message" rows="5" cols="40" placeholder="Бул жерге билдирүүңүздү жазыңыз"&gt;&lt;/textarea&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button type="submit"&gt;Жөнөтүү&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+            <h3>3-бөлүк: Формадагы маалыматты серверге жөнөтүү</h3>
+            <p>1. <code>process.php</code> файлын түзүңүз.<br/>2. Кодду төмөнкүдөй жазыңыз:</p>
+            <pre>&lt;?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = $_POST['username'];
+    $email = $_POST['email'];
+    $message = $_POST['message'];
+    
+    echo "&lt;h2&gt;Сиз жөнөткөн маалымат: &lt;/h2&gt;";
+    echo "Аты: " . htmlspecialchars($username) . "&lt;br&gt;";
+    echo "Э-почта: " . htmlspecialchars($email) . "&lt;br&gt;";
+    echo "Билдирүү: " . htmlspecialchars($message) . "&lt;br&gt;";
+} else {
+    echo "Форма аркылуу маалымат жөнөтүңүз.";
+}
+?&gt;</pre>
+        </div>
+
+        <div id="topic4" class="topic-content">
+            <h1>CSS стили жана дизайн</h1>
+            <p><strong>Сабактын максаты:</strong> Студенттерге веб-барактарды CSS менен стилизациялоону практика жүзүндө көрсөтүү. Flexbox жана Grid макеттерин колдонуп, элементтерди туура жайгаштырууну үйрөнүү. Responsive дизайнды колдонуп мобилдик түзмөктөргө ыңгайлаштырууну практика кылуу.</p>
+            
+            <h3>1-бөлүк: CSS байланышы</h3>
+            <p><strong>1.1. Inline стилдер (Түз эле тегдин ичинде жазылат):</strong></p>
+            <pre>&lt;p style="color: blue; font-size: 18px;"&gt;Бул текст көк түстө жана 18px шрифт менен.&lt;/p&gt;</pre>
+            <p><strong>Тапшырма 1:</strong> Inline стил аркылуу абзацтын түсүн кызыл кылып өзгөртүңүз.</p>
+
+            <p><strong>1.2. Internal стилдер (&lt;head&gt; ичинде &lt;style&gt; тегине жазылат):</strong></p>
+            <pre>&lt;head&gt;
+    &lt;style&gt;
+        h1 {
+            color: green;
+            text-align: center;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;</pre>
+            <p><strong>Тапшырма 2:</strong> Веб-барактагы <code>&lt;h1&gt;</code> тексттин шрифт өлчөмүн 24px кылып коюңуз.</p>
+
+            <p><strong>1.3. External стилдер (Сырткы css файлга жазылып шилтемеленет):</strong></p>
+            <pre>body {
+    background-color: #f0f8ff;
+    font-family: Arial, sans-serif;
+}</pre>
+
+            <h3>2-бөлүк: Flexbox макети</h3>
+            <pre>&lt;div class="flex-container"&gt;
+    &lt;div class="item"&gt;1&lt;/div&gt;
+    &lt;div class="item"&gt;2&lt;/div&gt;
+    &lt;div class="item"&gt;3&lt;/div&gt;
+&lt;/div&gt;</pre>
+            <pre>.flex-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.item {
+    background-color: lightblue;
+    padding: 20px;
+}</pre>
+            <p><strong>Тапшырма 4:</strong> Flexbox контейнердеги элементтерди центрлеп жайгаштырыңыз. Элементтердин фон түсүн өзгөртүңүз.</p>
+
+            <h3>3-бөлүк: Grid макети</h3>
+            <pre>&lt;div class="grid-container"&gt;
+    &lt;div class="grid-item"&gt;1&lt;/div&gt;
+    &lt;div class="grid-item"&gt;2&lt;/div&gt;
+    &lt;div class="grid-item"&gt;3&lt;/div&gt;
+    &lt;div class="grid-item"&gt;4&lt;/div&gt;
+&lt;/div&gt;</pre>
+            <pre>.grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+.grid-item {
+    background-color: lightgreen;
+    padding: 20px;
+    text-align: center;
+}</pre>
+            <p><strong>Тапшырма 5:</strong> Grid макетин 3 колонка кылып өзгөртүңүз. Элементтер ортого жайгашканын текшериңиз.</p>
+
+            <h3>4-бөлүк: Responsive дизайн</h3>
+            <pre>body { font-size: 16px; }
+@media (max-width: 768px) {
+    body { font-size: 14px; }
+    .flex-container { flex-direction: column; }
+    .grid-container { grid-template-columns: 1fr; }
+}</pre>
+        </div>
+
+        <div id="topic5" class="topic-content">
+            <h1>JavaScript негиздери</h1>
+            <p><strong>Сабактын максаты:</strong> Студенттерге JavaScript аркылуу веб-барактарды динамикалык кылууну практика жүзүндө көрсөтүү. DOM аркылуу элементтерди тандоо жана өзгөртүүнү үйрөнүү. Колдонуучунун аракетине жооп берүү (баскыч басуу, текст киргизүү) аркылуу интерактивдүүлүктү практика кылуу.</p>
+            
+            <h3>1-бөлүк: JavaScriptти HTMLге кошуу</h3>
+            <p><strong>1.1. Inline скрипт:</strong> <code>&lt;button onclick="alert('Салам!')"&gt;Баскыч&lt;/button&gt;</code></p>
+            <p><strong>1.2. Internal скрипт:</strong></p>
+            <pre>&lt;script&gt; alert('Салам, дүйнө!'); &lt;/script&gt;</pre>
+            <p><strong>1.3. External скрипт:</strong> <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></p>
+
+            <h3>2-бөлүк: Өзгөрмөлөр жана функциялар</h3>
+            <pre>let name = "Асан";
+const pi = 3.14;
+
+function greet(user) {
+    alert("Салам, " + user + "!");
+}
+greet(name); // Натыйжа: "Салам, Асан!"</pre>
+
+            <h3>3-бөлүк: DOM менен иштөө</h3>
+            <p><strong>Тапшырма 3:</strong> HTML бетке <code>&lt;h1 id="title"&gt;Салам!&lt;/h1&gt;</code> кошуп, DOM аркылуу аны тандоо жана текстти өзгөртүү.</p>
+
+            <h3>4-бөлүк: Баскыч басканда текст өзгөртүү</h3>
+            <pre>&lt;h1 id="title5"&gt;Салам, дүйнө!&lt;/h1&gt;
+&lt;button id="btn5"&gt;Текстти өзгөртүү&lt;/button&gt;</pre>
+            <p><strong>JavaScript логикасы:</strong> Баскыч басылганда кулактандыруу угуучусу (EventListener) иштеп, тексттин мазмунун жана анын түсүн өзгөртөт.</p>
+
+            <h3>5-бөлүк: Колдонуучунун киргизген текстин кабыл алуу</h3>
+            <pre>&lt;input type="text" id="userInput" placeholder="Атыңызды киргизиңиз"&gt;
+&lt;button id="showBtn"&gt;Көрсөтүү&lt;/button&gt;
+&lt;p id="output5"&gt;&lt;/p&gt;</pre>
+        </div>
+
+        <div id="topic6" class="topic-content">
+            <h1>Колдонуучунун аракетине жооп берүү жана интерактивдүүлүк</h1>
+            <p><strong>Сабактын максаты:</strong> Колдонуучунун веб-баракта жасаган аракетине жооп берүү. Формаларды текшерүү (валидация) практикасы. Модалдык терезе жана жөнөкөй анимация аркылуу интерактивдүүлүктү үйрөнүү.</p>
+            
+            <h3>1-бөлүк: onclick событиясы менен аракетке жооп берүү</h3>
+            <pre>&lt;button id="btnClick"&gt;Баскычты басуу&lt;/button&gt;
+&lt;p id="msg"&gt;&lt;/p&gt;</pre>
+
+            <h3>2-бөлүк: onchange событиясы менен текст талаасын көзөмөлдөө</h3>
+            <pre>&lt;input type="text" id="username6" placeholder="Атыңызды киргизиңиз"&gt;
+&lt;p id="output6"&gt;&lt;/p&gt;</pre>
+
+            <h3>3-бөлүк: Форма валидациясы (Текшерүү)</h3>
+            <pre>if (name === "" || email === "") {
+    alert("Бардык талаалар толтурулушу керек!");
+    e.preventDefault(); // форма жөнөтүлбөйт
+}</pre>
+
+            <h3>4-бөлүк: Модалдык терезе түзүү</h3>
+            <pre>&lt;button id="openModal"&gt;Модалды ачуу&lt;/button&gt;
+&lt;div id="modal" style="display:none; position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); background: white; padding:20px; border:1px solid #000;"&gt;
+    &lt;p&gt;Бул модалдык терезе&lt;/p&gt;
+    &lt;button id="closeModal"&gt;Жабуу&lt;/button&gt;
+&lt;/div&gt;</pre>
+
+            <h3>5-бөлүк: Анимация кошуу</h3>
+            <pre>&lt;div id="box" style="width:100px; height:100px; background: red; position:relative; transition:left 2s;"&gt;&lt;/div&gt;</pre>
+        </div>
+
+        <div id="topic7" class="topic-content">
+            <h1>PHP менен сервердик скрипттер</h1>
+            <p><strong>Сабактын максаты:</strong> PHP файлын түзүп, локалдык серверде иштетүү. HTML формалары аркылуу серверге маалымат жөнөтүү жана <code>$_POST</code> менен алуу. Серверде жөнөкөй логика колдонуп, колдонуучунун кирген маалыматтарын текшерүү.</p>
+            
+            <h3>1-бөлүк: PHP файлын түзүү жана браузерде иштетүү</h3>
+            <p><code>index.php</code>:</p>
+            <pre>&lt;?php echo "Салам, дүйнө!"; ?&gt;</pre>
+            <p><strong>Тапшырма:</strong> Браузерде <code>http://localhost/php_practice/index.php</code> дарегин ачып, "Салам, дүйнө!" текстин көрүңүз.</p>
+
+            <h3>2-бөлүк: Форма маалыматтарын $_POST аркылуу алуу</h3>
+            <p><code>login.html</code></p>
+            <pre>&lt;form action="login.php" method="post"&gt;
+    &lt;input type="text" name="username" placeholder="Колдонуучу аты" required&gt;
+    &lt;input type="password" name="password" placeholder="Пароль" required&gt;
+    &lt;button type="submit"&gt;Кирүү&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+            <h3>3-бөлүк: Серверде жөнөкөй логика колдонуу (каттоо формасы)</h3>
+            <p><code>register.php</code></p>
+            <pre>&lt;?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = $_POST['username'];
+    $email = $_POST['email'];
+    if(!empty($username) && !empty($email)) {
+        echo "Каттоо ийгиликтүү өттү! Кош келиңиз, $username.";
+    }
+}
+?&gt;</pre>
+        </div>
+
+        <div id="topic8" class="topic-content">
+            <h1>PHP жана MySQL менен иштөө</h1>
+            <p><strong>Сабактын максаты:</strong> MySQLде таблица түзүп, маалыматтарды сактоо жана алуу. PHP аркылуу HTML формалардан маалымат алуу. Колдонуучу маалыматтарын базада каттоо жана текшерүү.</p>
+            
+            <h3>1-бөлүк: Локалдык серверди даярдоо</h3>
+            <p>OpenServer же XAMPP папкасындагы <code>htdocs</code> ичине <code>user_app</code> папкасын түзүңүз.</p>
+
+            <h3>2-бөлүк: MySQL таблицасын түзүү</h3>
+            <pre>CREATE DATABASE testdb;
+USE testdb;
+CREATE TABLE users (
+    id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    email VARCHAR(50) NOT NULL,
+    password VARCHAR(50) NOT NULL
+);</pre>
+
+            <h3>3-бөлүк: HTML форма түзүү</h3>
+            <pre>&lt;form action="register.php" method="post"&gt;
+    &lt;input type="text" name="username" placeholder="Колдонуучу аты" required&gt;
+    &lt;button type="submit"&gt;Каттоо&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+            <h3>4-бөлүк: PHP аркылуу базага маалымат кошуу (INSERT)</h3>
+            <pre>$sql = "INSERT INTO users (username, email, password) VALUES ('$username', '$email', '$password')";</pre>
+
+            <h3>5-бөлүк: Колдонуучуларды алуу (SELECT)</h3>
+            <pre>$sql = "SELECT id, username, email FROM users";
+$result = $conn->query($sql);</pre>
+        </div>
+
+        <div id="topic9" class="topic-content">
+            <h1>Cookie жана Session менен колдонуучуну сактоо</h1>
+            <p><strong>Сабактын максаты:</strong> Колдонуучунун логинден кийин сессияда сакталышын камсыз кылуу. Cookie жана Session механизмдерин практика жүзүндө колдонуу. Веб-тиркемеде колдонуучунун авторизациясын текшерүү.</p>
+            
+            <h3>1-бөлүк: Серверди даярдоо</h3>
+            <p>Долбоор үчүн <code>session_app</code> каталогун түзүп, серверди иштетиңиз.</p>
+
+            <h3>2-бөлүк: HTML логин формасы</h3>
+            <pre>&lt;input type="text" name="username" placeholder="Колдонуучу аты" required&gt;</pre>
+
+            <h3>3-бөлүк: PHP скрипт менен логинди текшерүү</h3>
+            <pre>&lt;?php
+session_start();
+$_SESSION['username'] = $username;
+setcookie("username", $username, time() + 3600);
+header("Location: welcome.php");
+?&gt;</pre>
+
+            <h3>4-бөлүк: Жеке контент көрсөтүү</h3>
+            <pre>if(isset($_SESSION['username'])){ echo "Кош келиңиз, " . $_SESSION['username']; }</pre>
+
+            <h3>5-бөлүк: Session жана Cookieны өчүрүү (Logout)</h3>
+            <pre>session_start(); session_unset(); session_destroy();</pre>
+        </div>
+
+        <div id="topic10" class="topic-content">
+            <h1>AJAX жана Live Search</h1>
+            <p><strong>Сабактын максаты:</strong> Серверден маалыматты баракты кайра жүктөлбөй алуу. JavaScript аркылуу динамикалык контентти жаңылоо. Live Search мисалы аркылуу реалдуу убакытта издөө функциясын практика кылуу.</p>
+            
+            <h3>1-бөлүк: Локалдык серверди даярдоо</h3>
+            <p>Серверде <code>ajax_live_search</code> папкасын ачып, файлдарды түзүңүз.</p>
+
+            <h3>2-бөлүк: HTML форма түзүү</h3>
+            <pre>&lt;input type="text" id="search" placeholder="Издөө..."&gt;
+&lt;div id="result"&gt;&lt;/div&gt;</pre>
+
+            <h3>3-бөлүк: JavaScript менен асинхрондуу суроо жиберүү</h3>
+            <pre>fetch("search.php?q=" + query)
+.then(response =&gt; response.text())
+.then(data =&gt; { document.getElementById("result").innerHTML = data; })</pre>
+
+            <h3>4-бөлүк: PHP скрипт менен маалыматты берүү</h3>
+            <pre>&lt;?php
+$items = ["Apple", "Banana", "Orange", "Mango", "Grapes"];
+$q = $_GET['q'];
+foreach ($items as $item) {
+    if (stripos($item, $q) !== false) { echo $item . "&lt;br&gt;"; }
+}
+?&gt;</pre>
+        </div>
+
+    </div>
+
+    <script>
+        function showTopic(topicId) {
+            // Бардык мазмундарды жашыруу
+            let contents = document.querySelectorAll('.topic-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Тандалган теманы көрсөтүү
+            let selectedContent = document.getElementById(topicId);
+            if (selectedContent) {
+                selectedContent.classList.add('active');
+            }
+
+            // Барактын жогору жагына автоматтык түрдө жылдыруу
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Интерактивдүүлүктү текшерүү үчүн кошумча кичине скрипттер (Практика №5 жана №6 үчүн)
+        document.addEventListener("DOMContentLoaded", function() {
+            // №5 Практикалык иштин баскычы үчүн
+            let btn5 = document.getElementById("btn5");
+            if(btn5) {
+                btn5.addEventListener("click", function() {
+                    let title5 = document.getElementById("title5");
+                    title5.textContent = "Сиз баскычты басып чыктыңыз!";
+                    title5.style.color = "blue";
+                });
+            }
+
+            // №6 Практикалык иштин баскычы үчүн
+            let btnClick = document.getElementById("btnClick");
+            if(btnClick) {
+                btnClick.addEventListener("click", function() {
+                    document.getElementById("msg").textContent = "Сиз баскычты басып чыктыңыз!";
+                    document.getElementById("msg").style.color = "blue";
+                });
+            }
+        });
+    </script>
+</body>
+</html>
